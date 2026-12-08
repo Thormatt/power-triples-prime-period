@@ -38,6 +38,11 @@ overlap counts, a short exact count) are classical; this is a narrow exact resul
 named open problem. `p = 3` (`k = 1`, where `x+d` and `x+d^k` coincide) is not covered by the interval
 statements.
 
+**Why it might matter.** For each fixed `k` the forced fraction of monochromatic triples is positive, and
+this gives the exact best periodic colouring at exponent `(p-1)/2`, with value below `2/p`: the forced
+fraction cannot be bounded below uniformly in the exponent. The audience is people working on Ramsey
+multiplicity of polynomial patterns and on quadratic-residue colourings. See `NOTE.md`, "Research context".
+
 ## What is here
 
 | Path | Contents |

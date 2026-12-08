@@ -46,6 +46,34 @@ sources:
       published. The exact minimum and its optimality are not in it.
     license: "unknown"
     author_endorsement: "n/a"
+  - title: "Polynomial extensions of van der Waerden's and Szemerédi's theorems"
+    authors:
+      - "Vitaly Bergelson"
+      - "Alexander Leibman"
+    type: "paper"
+    location: "J. Amer. Math. Soc. 9 (1996), 725-753"
+    relationship: "background"
+    note: >-
+      Cited in NOTE.md only for the fact that every two-colouring of a long
+      interval contains monochromatic x, x+d, x+d^k for each fixed k. Not
+      formalized and not used in any Lean statement.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "On Monochromatic Solutions to Linear Equations over the Integers"
+    authors:
+      - "Dingding Dong"
+      - "Nitya Mani"
+      - "Huy Tuan Pham"
+      - "Jonathan Tidor"
+    id: "arXiv:2410.13758"
+    type: "paper"
+    location: "https://arxiv.org/abs/2410.13758"
+    relationship: "background"
+    note: >-
+      Named in NOTE.md as an example of the Ramsey multiplicity question for
+      linear equations. A different pattern; not formalized and not used.
+    license: "unknown"
+    author_endorsement: "not-contacted"
   - title: "Proof of some conjectures involving quadratic residues"
     authors:
       - "Fedor Petrov"

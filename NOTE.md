@@ -72,6 +72,14 @@ For $p>3$ Dirichlet's classical quadratic-excess identity gives $\sum_{j=1}^{(p-
 
 The independent checker evaluates powers directly and compares the tile counts with reduced binary quadratic forms. Its exhaustive mode tests every labeled coloring for $p=3,7,11,19$. [Checker](repro/check.py)
 
+## Research context
+
+For each fixed $k$, every two-colouring of a long enough interval contains monochromatic configurations $x,x+d,x+d^k$. This follows from the polynomial extensions of van der Waerden's and Szemerédi's theorems of Bergelson and Leibman (with $d\ge2$, by applying them to the polynomials $2t$ and $(2t)^k$). How many such triples a colouring must contain is a Ramsey multiplicity question, of the kind studied for linear equations (for example Dong, Mani, Pham and Tidor, arXiv:2410.13758) and, for fixed polynomial patterns over finite fields, by Peluse (arXiv:1802.02200). Independent random colours give the fraction $1/4$.
+
+What is determined here: for each prime $p\ge5$ and $k=(p-1)/2$, the best $p$-periodic colouring, its exact fraction $M(p)$, and all its optimizers. The fraction is of order $1/p$ (always below $2/p$). So the least possible fraction for the exponent $k=(p-1)/2$ is at most $M(p)<2/p=O(1/k)$: the forced proportion of monochromatic triples cannot be bounded below uniformly in the exponent. The optimizer is the alternating colouring, which ties the question to quadratic residues, the Paley graph and class numbers.
+
+Who might care: researchers on Ramsey multiplicity of non-linear and polynomial patterns, and on arithmetic colourings built from quadratic residues. What is missing: the minimum over all colourings of an interval, a lower bound of the same order for colourings that are not periodic, and any statement for exponents other than $(p-1)/2$. None of these is claimed.
+
 ## Provenance and review
 
 **Origin.** The alternating colouring and the bound below $2/p$ for exponents divisible by $(p-1)/2$ come from an earlier internal review by Claude Fable 5.2 (not published). The exact minimum within period $p$, the lower bound and the classification of the minimizers are the new content here, proved in Lean by Codex (GPT-6.2 Astra): first for $p\equiv3\pmod4$, then, after a numerical observation by Claude Sonnet 5.5 that the same statement held at $p=5,13,17,29$, for $p\equiv1\pmod4$ by the exact identity above. The statement was written for this project. The character-sum, Paley-tournament and class-number ingredients are classical (see the links above); the combination is not claimed to be deep.

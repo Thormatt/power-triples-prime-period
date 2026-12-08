@@ -1,8 +1,7 @@
 module
 
 public import Proofs.Roth.OddPrimeDensity
-public import Proofs.Roth.OddPrimeMinimizers
-public import Proofs.Roth.OddPrimeOptimal
+public import Proofs.Roth.OneModFourDensity
 
 /-!
 # Proved solution
@@ -17,23 +16,23 @@ namespace PowerTriples
 
 open PowerPatterns Finset
 
-theorem density_lower_bound (p : ℕ) [Fact p.Prime] (h4 : p % 4 = 3)
+theorem density_lower_bound (p : ℕ) [Fact p.Prime] (hp : 5 ≤ p)
     (c : ZMod p → Bool) :
     ∃ δ : ℝ,
       Filter.Tendsto (fun N ↦ (monoPowerCount p (p/2) N (periodColour p c) : ℝ) /
         (powerTotal (p/2) N : ℝ)) Filter.atTop (nhds δ) ∧
       ((((p : ℤ) + (p/2 : ℕ) - legendreSym p 2 *
         (∑ j ∈ range (p/2), legendreSym p (j+1 : ℕ)) : ℤ) : ℝ) / (p : ℝ)^2) ≤ δ :=
-  optimal_half_prime_density p h4 c
+  odd_prime_density_lower_bound p hp c
 
-theorem alternating_attains (p : ℕ) [Fact p.Prime] (h4 : p % 4 = 3) :
+theorem alternating_attains (p : ℕ) [Fact p.Prime] (hp : 5 ≤ p) :
     Filter.Tendsto
       (fun N ↦ (monoPowerCount p (p/2) N alternatingColour : ℝ) / (powerTotal (p/2) N : ℝ))
       Filter.atTop (nhds ((((p : ℤ) + (p/2 : ℕ) -
         legendreSym p 2 * (∑ j ∈ range (p/2), legendreSym p (j+1 : ℕ)) : ℤ) : ℝ) / (p : ℝ)^2)) :=
-  alternating_half_prime_density p h4
+  odd_prime_alternating_density p hp
 
-theorem minimizers_density (p : ℕ) [Fact p.Prime] (h4 : p % 4 = 3)
+theorem minimizers_density (p : ℕ) [Fact p.Prime] (hp : 5 ≤ p)
     (c : ZMod p → Bool) (δ : ℝ)
     (hδ : Filter.Tendsto (fun N ↦ (monoPowerCount p (p/2) N (periodColour p c) : ℝ) /
       (powerTotal (p/2) N : ℝ)) Filter.atTop (nhds δ)) :
@@ -41,13 +40,7 @@ theorem minimizers_density (p : ℕ) [Fact p.Prime] (h4 : p % 4 = 3)
         (∑ j ∈ range (p/2), legendreSym p (j+1 : ℕ)) : ℤ) : ℝ) / (p : ℝ)^2 ↔
       ∃ s : ZMod p, ∃ b : Bool, ∀ x : ZMod p,
         c (s + x) = if b then alternatingColour x.val else !(alternatingColour x.val) := by
-  have hq : (0 : ℝ) < (p : ℝ)^2 := by
-    have := (Fact.out : p.Prime).pos
-    positivity
-  have hlim := monochrome_power_density p (p/2) (Fact.out : p.Prime).pos (periodColour p c)
-  rw [tendsto_nhds_unique hδ hlim, ← alternating_half_prime_excess p h4,
-    div_left_inj₀ hq.ne', Int.cast_inj]
-  exact half_prime_minimizers p h4 c
+  exact odd_prime_minimizers_density p hp c δ hδ
 
 theorem sparse_odd_powers (ε : ℝ) (hε : 0 < ε) (K : ℕ) :
     ∃ p k : ℕ, p.Prime ∧ p % 4 = 3 ∧ k = p/2 ∧ K < k ∧ 2 ≤ k ∧ Odd k ∧

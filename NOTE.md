@@ -1,14 +1,18 @@
-# The optimal prime-period coloring for odd half-prime exponents
+# The optimal prime-period coloring at half the Fermat exponent
 
-Let $p\ge7$ be a prime congruent to $3$ modulo $4$ and set $k=(p-1)/2$. Color the least residues $0,1,\ldots,p-1$ alternately and repeat the word. The only minimizers are its translates and their color exchanges. This coloring minimizes the limiting fraction of monochromatic triples $(x,x+d,x+d^k)$ over every two-coloring of period $p$. Here $x\ge0$, $d\ge2$ and $x+d^k<N$. The result determines a minimum within one specified period for each exponent. The minimum over unrestricted integer colorings remains open.
+Let $p\ge5$ be a prime and set $k=(p-1)/2$. Color the least residues $0,1,\ldots,p-1$ alternately and repeat the word. This coloring minimizes the limiting fraction of monochromatic triples $(x,x+d,x+d^k)$ over every two-coloring of period $p$, and the only minimizers are its translates and their color exchanges ($2p$ colorings). Here $x\ge0$, $d\ge2$ and $x+d^k<N$. The result determines a minimum within one specified period for each prime. The minimum over unrestricted integer colorings remains open.
 
 Writing $\chi$ for the Legendre symbol modulo $p$, the minimum equals
 $$
-\frac{1}{p^2}\left(\frac{3p-1}{2}-\chi(2)\sum_{j=1}^{(p-1)/2}\chi(j)\right).
+M(p)=\frac{1}{p^2}\left(\frac{3p-1}{2}-\chi(2)\sum_{j=1}^{(p-1)/2}\chi(j)\right).
 $$
-In particular arbitrarily large odd degrees have limiting fractions below any prescribed positive tolerance. Each limit in interval length uses one fixed exponent and coloring. The finite formula and optimality argument also hold for $p=3$, where $k=1$ has coinciding positions. We exclude that case from the statement about genuine triples.
+For $p\equiv1\pmod4$ the character sum is $0$ and $M(p)=(3p-1)/(2p^2)$. For $p\equiv3\pmod4$ it is a class-number term. In particular arbitrarily large odd degrees $k=(p-1)/2$ with $p\equiv3\pmod4$ have limiting fractions below any prescribed positive tolerance. Each limit in interval length uses one fixed exponent and coloring.
+
+The proof has two parts. **Primes $p\equiv3\pmod4$** use an edge double-counting with Paley-tournament overlap counts and an inequality (sections below). **Primes $p\equiv1\pmod4$** have an exact identity for *every* colouring, given in the section after the equality cases. The prime $p=3$ ($k=1$, where $x+d$ and $x+d^k$ coincide) is not part of the interval statements.
 
 ## Counting the alternating coloring
+
+*In this section and the next (up to the equality cases), $p\equiv3\pmod4$.*
 
 A periodic coloring has limiting monochromatic fraction $T/p^2$, where $T$ counts the pairs $(x,d)$ in the full residue square for which the three colors agree. The interval transfer counts genuine integer triples even when vertices coincide after reduction modulo $p$. In particular, the row $d\equiv0\pmod p$ contributes $p$ cells. [Interval transfer](Proofs/Roth/IntervalTransfer.lean)
 
@@ -38,14 +42,30 @@ If $p\equiv3\pmod8$, both $2$ and $-1$ are nonsquares, hence $w(2)=0$. In any no
 
 Thus equality with the minimum holds exactly when there is one agreeing edge. Its position and its color determine the word, giving $2p$ labeled minimizers on the prime cycle. [Lean characterization](Proofs/Roth/OddPrimeMinimizers.lean)
 
+## Primes congruent to 1 modulo 4: an exact identity
+
+Let $p\equiv1\pmod4$. Let $a,b$ be the sizes of the two colour classes, $m$ the number of agreeing cyclic edges ($c(x)=c(x+1)$), and $T$ the number of pairs $(d,x)$ in the full residue square with $c(x)=c(x+d)=c(x+d^k)$. Then, for **every** colouring,
+$$
+2(T-p)=(a-b)^2+(p-2)\,m .
+$$
+
+*Proof.* Put $C(t)=\#\{x:c(x)=c(x+t)\}$. Then $C(0)=p$, $C(1)=m$, $C(-t)=C(t)$, and $\sum_t C(t)=a^2+b^2$. For binary colours, twice the indicator that three vertices agree equals the sum of the three pair-agreement indicators minus one. For $d\ne0$ put $s=d^k$; by Euler's criterion $s=\chi(d)=\pm1$, and $(-d)^k=s$ as well because $-1$ is a square. So for fixed $d\ne0$, twice its row count is $C(d)+C(s)+C(d-s)-p$. Sum over $d\ne0$: the first terms give $a^2+b^2-p$, the second give $(p-1)m$, and, pairing $d$ with $-d$ and using $\{d-s,d+s\}=\{d-1,d+1\}$, the third give $a^2+b^2-m$. The row $d=0$ contributes $p$ cells. With $a+b=p$ this is the identity. $\square$
+
+Both $a-b$ and $m$ are odd: $p$ is odd, and around an odd cycle the number of colour changes is even. So $(a-b)^2\ge1$ and $m\ge1$, hence $T\ge p+(p-1)/2=(3p-1)/2$. Equality forces $|a-b|=1$ and $m=1$. A single agreeing edge fixes the word once its position and colour are given, and that word is alternating. This gives the $2p$ minimizers, with no split modulo 8 and no special case at $p=5$. The alternating word has $m=1$, $|a-b|=1$, so it attains the bound. [Exact count](Proofs/Roth/OneModFourCount.lean) · [Equality cases](Proofs/Roth/OneModFourMinimizers.lean) · [Half-sum identity](Proofs/Roth/OneModFourCharacter.lean) · [Unified interval theorem](Proofs/Roth/OneModFourDensity.lean)
+
+The edge double-counting of the previous sections also extends to $p\equiv1\pmod4$ with a mixed weight $w(z)=1_R(z)+1_U(z-1)$ ($U$ the nonsquares) and the undirected Paley overlap counts $(p-3-2\chi(t))/4$; this is formalized in [`OneModFourEdges.lean`](Proofs/Roth/OneModFourEdges.lean) and [`OneModFourCharacter.lean`](Proofs/Roth/OneModFourCharacter.lean) but the exact identity above is the shorter route.
+
 ## Class numbers and checked examples
 
 For $p>3$ Dirichlet's classical quadratic-excess identity gives $\sum_{j=1}^{(p-1)/2}\chi(j)=(2-\chi(2))h(-p)$, where $h(-p)$ is the class number of $\mathbb Q(\sqrt{-p})$. Substitution yields the minimum tile count $(3p-1)/2+3h(-p)$ for $p\equiv3\pmod8$ and $(3p-1)/2-h(-p)$ for $p\equiv7\pmod8$. The character-sum expression is formalized in Lean. The conversion to class numbers here invokes the published identity. [Petrov and Sun, Lemma 4.1(i)](https://arxiv.org/pdf/1907.12981#page=8)
 
 | Period $p$ | Exponent $k$ | Minimum limiting fraction |
 | ---: | ---: | ---: |
+| 5 | 2 | $7/25$ |
 | 7 | 3 | $9/49$ |
 | 11 | 5 | $19/121$ |
+| 13 | 6 | $19/169$ |
+| 17 | 8 | $25/289$ |
 | 19 | 9 | $31/361$ |
 | 23 | 11 | $31/529$ |
 | 59 | 29 | $97/3481$ |
@@ -54,10 +74,10 @@ The independent checker evaluates powers directly and compares the tile counts w
 
 ## Provenance and review
 
-**Origin.** The alternating colouring and the bound below $2/p$ for exponents divisible by $(p-1)/2$ come from an earlier internal review by Claude Fable 5.2 (not published). The exact minimum over all colourings of period $p$, the lower bound and the classification of the minimizers are the new content here, proved in Lean by Codex (GPT-6.2 Astra). The statement was written for this project. The character-sum, Paley-tournament and class-number ingredients are classical (see the links above); the combination is not claimed to be deep.
+**Origin.** The alternating colouring and the bound below $2/p$ for exponents divisible by $(p-1)/2$ come from an earlier internal review by Claude Fable 5.2 (not published). The exact minimum within period $p$, the lower bound and the classification of the minimizers are the new content here, proved in Lean by Codex (GPT-6.2 Astra): first for $p\equiv3\pmod4$, then, after a numerical observation by Claude Sonnet 5.5 that the same statement held at $p=5,13,17,29$, for $p\equiv1\pmod4$ by the exact identity above. The statement was written for this project. The character-sum, Paley-tournament and class-number ingredients are classical (see the links above); the combination is not claimed to be deep.
 
-**Scope.** This is an exact result inside one class: colourings of period $p$ at exponent $(p-1)/2$. It says nothing about the minimum over all colourings of an integer interval, which is open.
+**Scope.** This is an exact result inside one class: colourings of period $p$ at exponent $(p-1)/2$, for each prime $p\ge5$. It says nothing about the minimum over all colourings of an integer interval, which is open.
 
-**Priority.** Not confirmed. Searches by both agents (web and arXiv-indexed, with different wording) found no source stating this minimum or its minimizers. Coverage was limited: Claude's arXiv tool failed during its search, so arXiv was reached only through general web search, and no MathOverflow, Zenodo or GitHub page turned up. No author has been contacted.
+**Priority.** Not confirmed. Searches by both agents (web and arXiv-indexed, with different wording) found no source stating this minimum or its minimizers. Coverage was limited: Claude's arXiv tool failed during its search, so arXiv was reached only through general web search, and no MathOverflow, Zenodo or GitHub page turned up. The search was done for the case $p\equiv3\pmod4$; the extension to $p\equiv1\pmod4$ had no separate search. No author has been contacted.
 
-**Review.** No human review. Codex wrote the proofs and rebuilt them, replaying a targeted export through Lean's kernel and lean4lean. Claude Sonnet 5.5 then re-checked independently on 2026-12-08: it typechecked every module, compared each Lean statement with the prose claim, reproduced the formula and the interval limit with its own code, and ran an exhaustive search over all two-colourings for $p=3,7,11,19,23,31$ (every minimum equals the formula and has exactly $2p$ minimizers). The class-number conversion is a quoted identity and was not checked. The `Challenge.lean` and `Solution.lean` layer, including the proof of `PowerTriples.minimizers_density`, was written after that review and has been checked only by `lake build` and `lake comparator`.
+**Review.** No human review. Codex wrote the proofs and rebuilt them, replaying targeted exports through Lean's kernel and lean4lean. Claude Sonnet 5.5 re-checked independently on 2026-12-08: it typechecked every module, compared each Lean statement with the prose claim, reproduced the formula for the alternating colouring at all 86 primes $p\equiv3\pmod4$ with $7\le p\le1000$ and the interval limit at very large $N$ with its own code, and ran an exhaustive search over all two-colourings for every odd prime $p\le31$ (every minimum equals the formula and has exactly $2p$ minimizers). For $p\equiv1\pmod4$ it re-derived the exact identity by hand, verified it over all $2^p$ colourings at $p=5,13,17,29$ (and found it false at $p=7,11$, as it should be), and checked the intermediate counts for the 37 primes $p\equiv1\pmod4$ below 400. The class-number conversion is a quoted identity and was not checked. The `Challenge.lean` and `Solution.lean` layer was written after the first review; Codex read it (read-only) and its wording corrections are applied here. It has been checked by `lake build` and `lake comparator`.

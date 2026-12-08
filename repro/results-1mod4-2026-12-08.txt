@@ -1,0 +1,18 @@
+# Exhaustive minima for primes p = 1 mod 4 at exponent k=(p-1)/2 (claude, 2026-12-08; exh2.c). Not covered by N3's proof.
+p=5 part=0/1 min=7 count_c0=0:5
+p=13 part=0/1 min=19 count_c0=0:13
+p=17 part=0/1 min=25 count_c0=0:17
+# p=29 in 11 parts; minimizers with c(0)=0 = sum of counts of the parts that attain the global minimum 43
+p=29 part=0/11 min=74 count_c0=0:1
+p=29 part=1/11 min=70 count_c0=0:12
+p=29 part=10/11 min=70 count_c0=0:12
+p=29 part=2/11 min=70 count_c0=0:1
+p=29 part=3/11 min=43 count_c0=0:1
+p=29 part=4/11 min=70 count_c0=0:26
+p=29 part=5/11 min=70 count_c0=0:12
+p=29 part=6/11 min=43 count_c0=0:1
+p=29 part=7/11 min=43 count_c0=0:26
+p=29 part=8/11 min=70 count_c0=0:37
+p=29 part=9/11 min=43 count_c0=0:1
+# Alternating colouring tile counts T(alt) = (3p-1)/2 = 7, 19, 25, 43 at p = 5, 13, 17, 29. Minimizers incl. colour swap: 10, 26, 34, 58 = 2p. Together with results-2026-12-08.txt: for EVERY odd prime p <= 31 the minimum over all p-periodic 2-colourings is T(alt) and has exactly 2p minimizers.
+37 primes p = 1 mod 4 in [5, 400): failures = []

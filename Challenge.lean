@@ -7,7 +7,7 @@ public import Mathlib.Topology.Instances.Real.Lemmas
 # Advertised statements
 
 Two-colourings of the integers and the triples `x, x+d, x+d^k` with `d ≥ 2`.
-For a prime `p ≡ 3 (mod 4)` and `k = (p-1)/2`, the statements below say:
+For a prime `p ≥ 5` and `k = (p-1)/2` (so `k ≥ 2` and the three positions are distinct), the statements below say:
 
 * a `p`-periodic colouring has a limiting fraction of monochromatic triples in `[0,N)`;
 * that fraction is at least `M(p) = ((3p-1)/2 - χ(2)·∑_{j ≤ (p-1)/2} χ(j)) / p²`,
@@ -66,7 +66,7 @@ open PowerPatterns Finset
 
 /-- **Lower bound.** Every `p`-periodic two-colouring has a limiting fraction `δ` of
 monochromatic triples `x, x+d, x+d^k`, `k = (p-1)/2`, and `δ ≥ M(p)`. -/
-theorem density_lower_bound (p : ℕ) [Fact p.Prime] (h4 : p % 4 = 3)
+theorem density_lower_bound (p : ℕ) [Fact p.Prime] (hp : 5 ≤ p)
     (c : ZMod p → Bool) :
     ∃ δ : ℝ,
       Filter.Tendsto (fun N ↦ (monoPowerCount p (p/2) N (periodColour p c) : ℝ) /
@@ -76,7 +76,7 @@ theorem density_lower_bound (p : ℕ) [Fact p.Prime] (h4 : p % 4 = 3)
   sorry
 
 /-- **The bound is attained.** The alternating colouring has limiting fraction exactly `M(p)`. -/
-theorem alternating_attains (p : ℕ) [Fact p.Prime] (h4 : p % 4 = 3) :
+theorem alternating_attains (p : ℕ) [Fact p.Prime] (hp : 5 ≤ p) :
     Filter.Tendsto
       (fun N ↦ (monoPowerCount p (p/2) N alternatingColour : ℝ) / (powerTotal (p/2) N : ℝ))
       Filter.atTop (nhds ((((p : ℤ) + (p/2 : ℕ) -
@@ -86,7 +86,7 @@ theorem alternating_attains (p : ℕ) [Fact p.Prime] (h4 : p % 4 = 3) :
 /-- **The minimizers.** A `p`-periodic colouring `c` whose limiting fraction is `δ` has `δ = M(p)`
 exactly when `c` is a translate of the alternating colouring along `0,1,…,p-1`, or the colour
 exchange of such a translate. -/
-theorem minimizers_density (p : ℕ) [Fact p.Prime] (h4 : p % 4 = 3)
+theorem minimizers_density (p : ℕ) [Fact p.Prime] (hp : 5 ≤ p)
     (c : ZMod p → Bool) (δ : ℝ)
     (hδ : Filter.Tendsto (fun N ↦ (monoPowerCount p (p/2) N (periodColour p c) : ℝ) /
       (powerTotal (p/2) N : ℝ)) Filter.atTop (nhds δ)) :

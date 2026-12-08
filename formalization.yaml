@@ -8,7 +8,7 @@ project:
     A Lean 4 / Mathlib proof of an exact extremal result in a Ramsey-multiplicity
     problem. Colour the integers with two colours and count the triples
     x, x+d, x+d^k (x >= 0, d >= 2, x + d^k < N) that are monochromatic. For a
-    prime p congruent to 3 modulo 4 and exponent k = (p-1)/2, every colouring of
+    prime p >= 5 and exponent k = (p-1)/2, every colouring of
     period p has a limiting fraction of such triples that is at least
     ((3p-1)/2 - chi(2) * sum_{j<=(p-1)/2} chi(j)) / p^2, with chi the Legendre
     symbol. The colouring that alternates along the least residues attains the
@@ -105,14 +105,18 @@ related_formalizations: []
 status:
   scope: >-
     Formalized, with the integer-interval statements stated against genuine
-    triples: for a prime p congruent to 3 modulo 4 and k = (p-1)/2, (1) every
+    triples: for a prime p >= 5 and k = (p-1)/2, (1) every
     p-periodic two-colouring has a limiting fraction of monochromatic triples
     x, x+d, x+d^k and it is at least M(p); (2) the alternating colouring has
     limit exactly M(p); (3) a p-periodic colouring has limit M(p) exactly when
     it is a translate of the alternating colouring or its colour exchange;
-    (4) for every epsilon and K there is such a p with k > K odd and a limit
-    below epsilon. Not formalized: the conversion of M(p) to class numbers
-    (quoted in NOTE.md), and anything about colourings that are not periodic.
+    (4) for every epsilon and K there is a prime p congruent to 3 modulo 4
+    with k > K odd and a limit below epsilon. The proof development also
+    contains the count of the minimizers (exactly 2p) and, for p congruent
+    to 1 modulo 4, an exact identity for every colouring; these are not
+    Challenge statements. Not formalized: the conversion of M(p) to class
+    numbers (quoted in NOTE.md), the prime p = 3 (k = 1, where x+d and x+d^k
+    coincide), and anything about colourings that are not periodic.
     The minimum over all two-colourings of an integer interval is open and is
     not claimed.
   sorry_count: 0
@@ -130,14 +134,15 @@ automation:
         Plurality multi-model critique of the written argument was incomplete
         (one of two model seats returned no text).
       cost:
-        wall_time: "about 2 days (2026-12-06 to 2026-12-08)"
+        wall_time: "about 3 days (2026-12-06 to 2026-12-08)"
         spend_usd: "not tracked"
         hardware: "local machine (Apple silicon)"
       prompting_notes: >-
         The maintainer set the goal (find a checkable new result) and directed
         the work; the agents proposed, proved and checked. Codex wrote the Lean
-        development; Claude wrote the Challenge and Solution layer and the
-        independent checks.
+        development; Claude wrote the Challenge and Solution layer, the
+        independent checks, and the numerical observation that the result extends
+        to primes congruent to 1 modulo 4, which Codex then proved.
   spend_usd: "not tracked"
   notes: >-
     The Lean proofs, the informal argument and the checking code were written
@@ -159,18 +164,22 @@ review:
   reviewers:
     - "none"
   notes: >-
-    No human mathematical review. Codex built the proof and replayed a targeted
-    export through Lean's kernel and lean4lean. Claude Sonnet 5.5 re-checked
-    independently on 2026-12-08: it typechecked all 14 modules, compared the
-    Lean statements with the prose, reproduced the bound for all 86 primes
-    p = 3 mod 4 with 7 <= p <= 1000 and the integer-interval limit at very large
-    N with its own code, and exhaustively searched all two-colourings for
-    p = 3, 7, 11, 19, 23, 31 (each minimum equals the formula, each has exactly
-    2p minimizers). The Challenge and Solution layer, including the proof of
-    PowerTriples.minimizers_density, was written after that review; it was
-    checked by lake build and by lake comparator with the Lean, nanoda and
-    con-ron kernels on macOS without the sandbox (2026-12-08, accepted), not by
-    a second agent. Prior-art searches found nothing but were limited.
+    No human mathematical review. Codex built the proof and replayed targeted
+    exports through Lean's kernel and lean4lean. Claude Sonnet 5.5 re-checked
+    independently on 2026-12-08: it typechecked every module, compared the
+    Lean statements with the prose, reproduced the alternating count for all 86
+    primes p = 3 mod 4 with 7 <= p <= 1000 and the integer-interval limit at very
+    large N with its own code, and exhaustively searched all two-colourings for
+    every odd prime p <= 31 (each minimum equals the formula, each has exactly
+    2p minimizers). For p = 1 mod 4 it re-derived the exact identity by hand,
+    verified it over all 2^p colourings at p = 5, 13, 17, 29 (it fails at
+    p = 7, 11, as it should) and checked the intermediate counts for the 37
+    primes below 400. The Challenge and Solution layer was written after the
+    first review and was then read once, read-only, by Codex, whose three
+    wording corrections are applied. It was checked by lake build and by lake
+    comparator with the Lean, nanoda and con-ron kernels on macOS without the
+    sandbox (2026-12-08, accepted). Prior-art searches found nothing but were
+    limited, and the extension to p = 1 mod 4 had no separate search.
 
 alignment:
   namespace: "PowerTriples"
@@ -181,22 +190,22 @@ alignment:
       status: "proved"
       note: >-
         Existence of the limiting fraction for every p-periodic colouring, and
-        the bound M(p). Stated for p prime, p congruent to 3 modulo 4; at p = 3
-        the exponent is 1 and the three points coincide, which NOTE.md excludes
-        from its prose claim.
+        the bound M(p). Stated for every prime p >= 5, where k = (p-1)/2 >= 2 and
+        the three positions are distinct. At p = 3 (k = 1) the last two positions
+        x+d and x+d^k coincide; that prime is not covered.
     - source: "NOTE.md, the alternating colouring attains the bound"
       lean: "PowerTriples.alternating_attains"
       module: "Solution"
       status: "proved"
-      note: "The limit of the alternating colouring along the integers is exactly M(p)."
+      note: "The limit of the alternating colouring along the integers is exactly M(p), for every prime p >= 5."
     - source: "NOTE.md, equality cases"
       lean: "PowerTriples.minimizers_density"
       module: "Solution"
       status: "proved"
       note: >-
-        A p-periodic colouring whose limit is delta has delta = M(p) exactly
-        when it is a translate of the alternating colouring or its colour
-        exchange (2p colourings).
+        For every prime p >= 5, a p-periodic colouring whose limit is delta has
+        delta = M(p) exactly when it is a translate of the alternating colouring
+        or its colour exchange (2p colourings).
     - source: "NOTE.md, sparse odd degrees"
       lean: "PowerTriples.sparse_odd_powers"
       module: "Solution"

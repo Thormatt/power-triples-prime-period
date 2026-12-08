@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "PowerTriples.density_lower_bound",
+    "PowerTriples.alternating_attains",
+    "PowerTriples.minimizers_density",
+    "PowerTriples.sparse_odd_powers"
+  ],
+  "definition_names": [
+    "PowerPatterns.prefixSum",
+    "PowerPatterns.powerWidth",
+    "PowerPatterns.powerTotal",
+    "PowerPatterns.monoCell",
+    "PowerPatterns.monoPowerCount",
+    "PowerPatterns.periodColour",
+    "PowerPatterns.alternatingColour"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

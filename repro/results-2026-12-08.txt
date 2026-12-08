@@ -1,0 +1,23 @@
+# N3 independent check, claude, 2026-12-08 (verify_n3.py, exh.c; written without reading codex's check.py)
+(A) primes p = 3 mod 4, 7 <= p <= 1000: 86 tested, mismatches: []
+(B) p=7 k=3 N=1e18: mono/total = 0.183673  predicted T/p^2 = 9/49 = 0.183673
+(B) p=11 k=5 N=1e30: mono/total = 0.157024  predicted T/p^2 = 19/121 = 0.157025
+(B) p=19 k=9 N=1e45: mono/total = 0.085868  predicted T/p^2 = 31/361 = 0.085873
+p=3 part=0/1 min=5 count_with_c0=0=3
+p=7 part=0/1 min=9 count_with_c0=0=7
+p=11 part=0/1 min=19 count_with_c0=0=11
+p=19 part=0/1 min=31 count_with_c0=0=19
+p=23 part=0/1 min=31 count_with_c0=0=23
+# p=31, 11 parts, global min = smallest 'min' below; minimizers with c(0)=0 = sum of counts of the parts that attain it
+p=31 part=0/11 min=77 count_with_c0=0=1
+p=31 part=1/11 min=71 count_with_c0=0=2
+p=31 part=10/11 min=71 count_with_c0=0=2
+p=31 part=2/11 min=75 count_with_c0=0=1
+p=31 part=3/11 min=43 count_with_c0=0=1
+p=31 part=4/11 min=69 count_with_c0=0=2
+p=31 part=5/11 min=71 count_with_c0=0=2
+p=31 part=6/11 min=43 count_with_c0=0=1
+p=31 part=7/11 min=43 count_with_c0=0=28
+p=31 part=8/11 min=69 count_with_c0=0=2
+p=31 part=9/11 min=43 count_with_c0=0=1
+# minimizer totals incl. colour swap: p=7:14 p=11:22 p=19:38 p=23:46 p=31:62 (= 2p each)
